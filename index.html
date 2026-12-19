@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Signal Garden</title>
+  <!-- Paint the app's background and hide the content until style.css arrives, so a refresh doesn't flash a white, unstyled page. -->
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    html { background: #F5F6F1; }
+    @media (prefers-color-scheme: dark) { html { background: #1A1F1B; } }
+    body { visibility: hidden; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Music&display=swap">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <button class="mark home-link" id="homeLink" type="button" title="Home: see everything Signal Garden can do">Signal Garden</button>
+        <span class="sub">a little polyphonic synth</span>
+      </div>
+      <div class="transport">
+        <span class="led" id="beatLed" aria-hidden="true"></span>
+        <span class="readout" id="bpmReadout">118 BPM</span>
+        <button class="btn record-btn" id="headerRecordBtn" type="button" aria-pressed="false" title="Record what you play on the keyboard as a layer over the loop (take length and count-in are set in Studio on Live loops)">● Record</button>
+        <button class="btn primary" id="playBtn" aria-pressed="false"><svg class="ico" viewBox="0 0 10 10"><path d="M1 0 L10 5 L1 10Z" fill="currentColor"/></svg><span>Play loop</span></button>
+      </div>
+    </header>
+
+    <section class="home" id="home" aria-labelledby="homeTitle" hidden>
+      <h1 id="homeTitle">What would you like to do?</h1>
+      <p class="home-sub">Signal Garden has four parts. Pick one to start; you can switch any time with the tabs at the top, and clicking <b>Signal Garden</b> brings you back here.</p>
+      <p class="home-tour"><button class="btn primary" type="button" id="tourBtn">Take the tour</button><span>New here? A quick walk through every feature, one step at a time.</span></p>
+      <div class="home-cards">
+        <button class="home-card" type="button" data-tab="sound">
+          <svg class="home-icon" viewBox="0 0 48 32" aria-hidden="true"><path d="M2 16 C8 2, 14 2, 18 16 S28 30, 34 16 S42 4, 46 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <span class="home-tab">Sound</span>
+          <span class="home-title">Play with sounds</span>
+          <span class="home-text">Pick an instrument, shape its tone with dials, and play it on your computer keyboard.</span>
+          <span class="home-go">Open Sound →</span>
+        </button>
+        <button class="home-card" type="button" data-tab="loops">
+          <svg class="home-icon" viewBox="0 0 48 32" aria-hidden="true"><g fill="currentColor"><rect x="2" y="2" width="9" height="8" rx="1"/><rect x="26" y="2" width="9" height="8" rx="1"/><rect x="14" y="12" width="9" height="8" rx="1"/><rect x="38" y="12" width="9" height="8" rx="1"/><rect x="2" y="22" width="9" height="8" rx="1"/><rect x="26" y="22" width="9" height="8" rx="1"/></g><g fill="currentColor" opacity=".25"><rect x="14" y="2" width="9" height="8" rx="1"/><rect x="38" y="2" width="9" height="8" rx="1"/><rect x="2" y="12" width="9" height="8" rx="1"/><rect x="26" y="12" width="9" height="8" rx="1"/><rect x="14" y="22" width="9" height="8" rx="1"/><rect x="38" y="22" width="9" height="8" rx="1"/></g></svg>
+          <span class="home-tab">Live loops</span>
+          <span class="home-title">Build loops</span>
+          <span class="home-text">Paint drums and a melody on a step grid, then record yourself playing over the loop.</span>
+          <span class="home-go">Open Live loops →</span>
+        </button>
+        <button class="home-card" type="button" data-tab="sheet">
+          <svg class="home-icon" viewBox="0 0 48 32" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2" opacity=".45"><path d="M0 6H48M0 12H48M0 18H48M0 24H48"/></g><g fill="currentColor"><ellipse cx="12" cy="21" rx="4" ry="3" transform="rotate(-20 12 21)"/><ellipse cx="30" cy="15" rx="4" ry="3" transform="rotate(-20 30 15)"/></g><path d="M15.6 20V2M33.6 14V0" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="home-tab">Sheet music</span>
+          <span class="home-title">Write sheet music</span>
+          <span class="home-text">Write notes on staves, send your loops in, or open MIDI and MusicXML files.</span>
+          <span class="home-go">Open Sheet music →</span>
+        </button>
+        <button class="home-card" type="button" data-tab="play">
+          <svg class="home-icon" viewBox="0 0 48 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="46" height="30" rx="2"/><path d="M10.2 1V31M19.4 1V31M28.6 1V31M37.8 1V31"/></g><rect x="19.4" y="1" width="9.2" height="30" fill="currentColor" opacity=".35"/><g fill="currentColor"><rect x="7.4" y="1" width="5.6" height="17" rx="1"/><rect x="16.6" y="1" width="5.6" height="17" rx="1"/><rect x="35" y="1" width="5.6" height="17" rx="1"/></g></svg>
+          <span class="home-tab">Play along</span>
+          <span class="home-title">Play a piece</span>
+          <span class="home-text">Play your sheet music one note or chord at a time: the next keys light up as you go. New to playing? Try the chords and simple songs by the keyboard.</span>
+          <span class="home-go">Open Play along →</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen" aria-label="Oscilloscope">
+      <canvas id="scope"></canvas>
+      <div class="scope-resize" id="scopeResize" role="separator" aria-orientation="horizontal" aria-controls="scope" aria-label="Waveform height: drag, or use the up and down arrow keys" tabindex="0" title="Drag to resize · double-click to reset"></div>
+      <div class="screen-meta">
+        <span id="noteReadout">No note</span>
+        <span id="startHint">Press any key or tap the keyboard to start audio</span>
+        <span id="voiceReadout">0 voices</span>
+        <button class="scope-toggle" id="scopeToggle" type="button" aria-controls="scope" aria-expanded="true">▴ Hide waveform</button>
+      </div>
+    </section>
+
+    <div class="tab-bar">
+      <nav class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-sound" aria-controls="panel-sound" aria-selected="true">Sound</button>
+        <button class="tab" role="tab" id="tab-loops" aria-controls="panel-loops" aria-selected="false">Live loops <span class="tab-badge" id="loopBadge" hidden></span></button>
+        <button class="tab" role="tab" id="tab-sheet" aria-controls="panel-sheet" aria-selected="false">Sheet music <span class="tab-badge" id="sheetBadge" hidden></span></button>
+        <button class="tab" role="tab" id="tab-play" aria-controls="panel-play" aria-selected="false">Play along</button>
+      </nav>
+      <button class="btn tips-btn" id="tabTourBtn" type="button">? Sound tips</button>
+      <button class="btn" id="resetBtn" type="button">Reset sound</button>
+      <button class="btn" id="undoBtn" type="button" title="Undo (⌘Z or Ctrl+Z)" disabled>↶ Undo</button>
+      <button class="btn" id="redoBtn" type="button" title="Redo (⇧⌘Z or Ctrl+Y)" disabled>↷ Redo</button>
+      <span class="export-menu" id="exportMenu">
+        <button class="btn" id="exportFileBtn" type="button">⤓ Export sound</button>
+        <div class="preset-list export-list" id="exportList" role="menu" aria-label="Export the score as" hidden>
+          <button class="preset-item" type="button" role="menuitem" id="exportScoreFile">Score file (.score.json)</button>
+          <button class="preset-item" type="button" role="menuitem" id="exportPdf">PDF or print</button>
+        </div>
+      </span>
+      <button class="btn" id="importFileBtn" type="button">⤒ Import sound</button>
+      <button class="btn send-sheet" id="sendToSheetBtn" type="button" hidden title="Write the loop's melody and layers into the Sheet music tab">♪ Send to sheet music</button>
+      <input id="importFileInput" type="file" accept=".json,application/json" hidden />
+      <span id="shareStatus" class="instrument-status" role="status"></span>
+    </div>
+
+    <section id="panel-sound" role="tabpanel" aria-labelledby="tab-sound">
+      <div class="presets"><span class="label">Instrument</span><div id="presetMenu" class="preset-menu"></div><button class="toggle metronome-toggle" type="button" aria-pressed="false" title="Click on every beat, louder on the first beat of each bar. Works with or without the loop playing."><span class="led"></span>Metronome</button><span id="instrumentStatus" class="instrument-status" role="status"></span></div>
+      <div class="modules">
+        <div class="module">
+          <h3>Oscillator</h3>
+          <div class="seg" id="engineSeg" aria-label="Engine">
+            <button data-v="analog">Analog</button><button data-v="super">Super</button><button data-v="fm">FM</button><button data-v="string">Plucked</button><button data-v="piano">Piano</button><button data-v="organ">Organ</button>
+          </div>
+          <div class="seg" id="waveSeg" aria-label="Waveform">
+            <button data-v="sine" aria-label="Sine"><svg viewBox="0 0 22 12"><path d="M1 6 C4 -1 7 -1 11 6 S18 13 21 6"/></svg></button>
+            <button data-v="triangle" aria-label="Triangle"><svg viewBox="0 0 22 12"><path d="M1 6 L6 1 L16 11 L21 6"/></svg></button>
+            <button data-v="sawtooth" aria-label="Saw"><svg viewBox="0 0 22 12"><path d="M1 11 L11 1 L11 11 L21 1 L21 11"/></svg></button>
+            <button data-v="square" aria-label="Square"><svg viewBox="0 0 22 12"><path d="M1 11 L1 1 L11 1 L11 11 L21 11 L21 1"/></svg></button>
+          </div>
+          <div class="knobs" id="k-osc"></div>
+        </div>
+        <div class="module">
+          <h3>Filter <span class="label">Low-pass 12 dB</span></h3>
+          <div class="knobs" id="k-filter"></div>
+        </div>
+        <div class="module">
+          <h3>Envelope <span class="label">ADSR</span></h3>
+          <canvas id="adsr"></canvas>
+          <div class="knobs" id="k-env"></div>
+        </div>
+        <div class="module">
+          <h3>Effects</h3>
+          <div class="knobs" id="k-fx"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-loops" role="tabpanel" aria-labelledby="tab-loops" hidden>
+      <div class="loop-controls">
+        <div class="module">
+          <h3>Loops</h3>
+          <span class="label">Each loop sets tempo, key and instrument</span>
+          <div class="presets" id="patternChips"></div>
+        </div>
+        <div class="module">
+          <h3>My loops</h3>
+          <form class="save-loop" id="saveLoopForm">
+            <label class="field"><span class="label">Name this loop</span><input id="loopName" type="text" maxlength="40" placeholder="e.g. Night drive" autocomplete="off" /></label>
+            <button class="btn primary" type="submit">Save loop</button>
+          </form>
+          <span id="savedLoopStatus" class="instrument-status" role="status"></span>
+          <div class="presets" id="savedLoops"></div>
+        </div>
+      </div>
+      <details class="advanced" id="advancedSettings">
+        <summary>
+          <span class="advanced-title">Advanced settings</span>
+          <span class="advanced-summary" id="advancedSummary"></span>
+          <span class="advanced-toggle" aria-hidden="true"><span class="when-closed">▾ Show settings</span><span class="when-open">▴ Hide settings</span></span>
+        </summary>
+        <div class="loop-controls">
+          <div class="module">
+            <h3>Clock &amp; key</h3>
+            <div class="knobs" id="k-clock"></div>
+            <div class="row-flex">
+              <button class="toggle" id="swingToggle" aria-pressed="true"><span class="led on"></span>Swing</button>
+              <label class="field"><span class="label">Time signature</span><select id="meterSel">
+                <option>4/4</option><option>3/4</option><option>6/8</option><option>5/4</option>
+              </select></label>
+            </div>
+            <div class="key-row">
+              <label class="field"><span class="label">Melody key</span><select id="rootSel"></select></label>
+              <label class="field"><span class="label">Octave</span><select id="seqOctSel"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+              <label class="field scale-field"><span class="label">Scale</span><select id="scaleSel">
+                <option value="minPent">Minor pentatonic</option><option value="majPent">Major pentatonic</option>
+                <option value="minor">Natural minor</option><option value="dorian">Dorian</option><option value="major">Major</option>
+              </select></label>
+            </div>
+          </div>
+          <div class="module">
+            <h3>Mix</h3>
+            <span class="label">Turn the drums and melody up or down separately</span>
+            <div class="knobs" id="k-mix"></div>
+            <div class="row-flex">
+              <button class="toggle" id="drumsToggle" aria-pressed="true"><span class="led on"></span>Drums</button>
+              <button class="toggle" id="melToggle" aria-pressed="true"><span class="led on"></span>Melody</button>
+            </div>
+          </div>
+        </div>
+      </details>
+      <div class="module studio">
+        <h3>Studio</h3>
+        <span class="hint">Record what you play on the keyboard over the loop below. Each take becomes a layer that repeats with it, using the sound it was recorded with.</span>
+        <div class="row-flex">
+          <label class="field"><span class="label">Take length</span><select id="takeBars">
+            <option value="1">1 bar</option><option value="2">2 bars</option><option value="4" selected>4 bars</option><option value="8">8 bars</option>
+          </select></label>
+          <label class="field"><span class="label">Count-in</span><select id="countInSel">
+            <option value="0">Off</option><option value="1" selected>1 bar</option><option value="2">2 bars</option>
+          </select></label>
+          <button class="btn primary" id="recordBtn" type="button" aria-pressed="false">● Record</button>
+          <button class="toggle big metronome-toggle" type="button" aria-pressed="false" title="Click on every beat, louder on the first beat of each bar. Works with or without the loop playing."><span class="led"></span>Metronome</button>
+          <button class="btn clear-layers" id="clearLayersBtn" type="button" hidden>Clear all layers</button>
+        </div>
+        <span id="takeStatus" class="instrument-status" role="status"></span>
+        <ul class="layers" id="layerList"></ul>
+        <div class="row-flex export-row">
+          <button class="btn" id="exportBtn" type="button" aria-pressed="false" title="Play the loop and its layers once from the top and save it as an audio file">⤓ Export .wav</button>
+          <span id="exportStatus" class="instrument-status" role="status">Saves the loop with every unmuted layer as an audio file. It plays through once while it records.</span>
+        </div>
+      </div>
+      <div class="grid-wrap" id="gridWrap">
+        <!-- Shown only when the grid is wider than the screen (phones), where swiping on the grid paints instead of scrolling. -->
+        <div class="step-row">
+          <div class="seg step-pager" id="stepPager" role="group" aria-label="Which steps to show" hidden></div>
+          <button class="btn primary" id="gridPlayBtn" type="button" aria-pressed="false" hidden></button>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <p class="note">Click or drag across cells to paint steps. Melody rows play through the sound set on the Sound tab, so you can tweak the synth while the loop runs and jam on the keyboard over it.</p>
+    </section>
+
+    <section id="panel-sheet" role="tabpanel" aria-labelledby="tab-sheet" hidden>
+      <div class="module sheet">
+        <div class="sheet-toolbar" role="toolbar" aria-label="Sheet music tools">
+          <div class="toolbar-row" role="group" aria-label="Playing and score settings">
+            <div class="tool-group">
+              <button class="btn primary" type="button" id="sheetPlayBtn" aria-pressed="false">Play</button>
+              <button class="toggle big" type="button" id="sheetLoopToggle" aria-pressed="false" title="Play the score round again from the start"><span class="led"></span>Loop</button>
+              <button class="btn record-btn" type="button" id="sheetRecordBtn" aria-pressed="false" title="Write what you play on the keyboard into the score, after a one-bar count-in">● Record</button>
+              <button class="toggle big metronome-toggle" type="button" aria-pressed="false" title="Click on every beat at the score's tempo, louder on the first beat of each bar. Works with or without the score playing."><span class="led"></span>Metronome</button>
+              <label class="field inline"><span class="label">Snap</span><select id="sheetSnap" title="What recorded notes are rounded to">
+                <option value="1">1/16</option><option value="2" selected>1/8</option><option value="4">1/4</option>
+              </select></label>
+            </div>
+            <div class="tool-group">
+              <label class="field inline"><span class="label">Tempo</span><input id="sheetTempo" type="number" min="40" max="240" step="1" aria-label="Tempo in beats per minute" title="Beats per minute: type a number, or use the arrow keys" /></label>
+            </div>
+            <div class="tool-group">
+              <label class="field inline"><span class="label">Time</span><select id="sheetMeter"><option>4/4</option><option>3/4</option><option>6/8</option><option>5/4</option></select></label>
+              <label class="field inline"><span class="label">Key</span><span class="short-select" id="sheetKeyBox"><span class="short-select-face" id="sheetKeyFace" aria-hidden="true"></span><select id="sheetKey"></select></span></label>
+            </div>
+            <div class="tool-group" role="group" aria-label="Number of bars">
+              <span class="label">Bars</span>
+              <button class="tool" type="button" id="sheetBarsDown" aria-label="One bar fewer" title="Remove the last bar">&minus;</button>
+              <span class="readout" id="sheetBars">16</span>
+              <button class="tool" type="button" id="sheetBarsUp" aria-label="One more bar" title="Add a bar at the end">+</button>
+            </div>
+            <div class="tool-group">
+                <details class="view-menu" id="sheetViewMenu">
+                  <summary title="How big the page is drawn and how far apart its staves are"><span class="label">View</span></summary>
+                  <div class="view-panel page-view" role="group" aria-label="Page size">
+                    <span class="label">Zoom</span>
+                    <button class="tool" type="button" id="sheetZoomOut" aria-label="Zoom out" title="Smaller: more bars on each line and more lines on screen">&minus;</button>
+                    <span class="readout" id="sheetZoom" aria-live="polite">100%</span>
+                    <button class="tool" type="button" id="sheetZoomIn" aria-label="Zoom in" title="Bigger: easier to read and click">+</button>
+                    <label class="field inline"><span class="label">Spacing</span><select id="sheetSpacing" title="How far apart the staves and the lines of music are">
+                      <option value="compact">Compact</option><option value="normal">Normal</option><option value="roomy">Roomy</option>
+                    </select></label>
+                    <label class="names-toggle lowest-frets" title="Show every guitar or bass tab note at its lowest fret, even on a different string than you put it on. Switch off to see your own strings again."><input type="checkbox" id="sheetLowestFrets" /> Tab: lowest frets</label>
+                  </div>
+                </details>
+              </div>
+          </div>
+          <div class="toolbar-row edit-row" role="group" aria-label="Editing notes and layers">
+            <div class="tool-group" role="group" aria-label="What clicking the page does">
+              <button class="tool wide" type="button" id="sheetWriteMode" aria-pressed="true" aria-label="Write" title="Write: click a staff to add notes">✎</button>
+              <button class="tool wide" type="button" id="sheetSelectMode" aria-pressed="false" aria-label="Select" title="Select: click and drag over bars to select them">⬚</button>
+            </div>
+            <div class="tool-group" id="sheetLengths" role="group" aria-label="Note length">
+              <span class="label">Note</span>
+              <button class="tool" type="button" data-len="16" aria-label="Whole note" title="Whole note (4 beats)"><span class="music">&#x1D15D;</span></button>
+              <button class="tool" type="button" data-len="8" aria-label="Half note" title="Half note (2 beats)"><span class="music">&#x1D15E;</span></button>
+              <button class="tool" type="button" data-len="4" aria-label="Quarter note" title="Quarter note (1 beat)"><span class="music">&#x2669;</span></button>
+              <button class="tool" type="button" data-len="2" aria-label="Eighth note" title="Eighth note (half a beat)"><span class="music">&#x266A;</span></button>
+              <button class="tool" type="button" data-len="1" aria-label="Sixteenth note" title="Sixteenth note (a quarter of a beat)"><span class="music">&#x1D161;</span></button>
+              <button class="tool dot" type="button" id="sheetDot" aria-label="Dotted" title="Dotted: half as long again">&bull;</button>
+            </div>
+            <div class="tool-group">
+              <button class="tool wide" type="button" id="sheetRest" disabled><span class="music rest-glyph">&#x1D13D;</span> Rest</button>
+              <button class="tool wide" type="button" id="sheetDeleteBtn" disabled>Delete</button>
+              <button class="tool wide" type="button" id="sheetTransposeBtn" disabled>Transpose…</button>
+            </div>
+            <div class="tool-group layer-tools">
+              <details class="layers-menu" id="sheetLayersMenu">
+                <summary title="Choose which layers show on the page, and change each one's instrument, clef and mute"><span class="label">Layers</span> <span id="sheetLayersCount"></span></summary>
+                <div class="layers-panel">
+                <label class="names-toggle"><input type="checkbox" id="sheetShowNames" /> Show names on the page</label>
+                <div id="sheetLayerRows"></div>
+              </div>
+              </details>
+              <div class="add-layer">
+                <button class="btn send-sheet" type="button" id="sheetAddLayer">+ Add layer</button>
+                <div class="presets"><span class="label visually-hidden">Played by</span><div id="sheetNewInstrument" class="preset-menu"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- On phones the full toolbar scrolls away and Play, Write/Select and the note lengths move here, pinned above the music. -->
+        <div class="sheet-quickbar" id="sheetQuickbar" role="toolbar" aria-label="Writing tools" hidden></div>
+        <span id="sheetStatus" class="instrument-status sheet-status" role="status"></span>
+        <p class="hint" id="sheetEmpty" hidden>No staves yet. Use + Add layer to write from scratch, or ♪ Send to sheet music on Live loops.</p>
+        <div class="staves page editable" id="sheetStaves"></div>
+        <p class="note">Click a staff to add a note of the chosen length, drag a note to move it, and double-click it (or press Delete) to remove it. Select a note, then pick a length to change it or Rest to put a rest before it. Record writes what you play on the keyboard into the selected note's layer. In Select mode, click or drag over bars (Shift-click adds more), then press Delete to clear them, ⌘C and ⌘V (Ctrl on Windows) to copy and paste them, or Transpose… to move their notes. The Layers menu shows or hides each staff (hidden ones still play) and holds its instrument, clef and Mute.</p>
+      </div>
+    </section>
+
+    <section id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
+      <div class="module play-along">
+        <div class="follow-controls" role="group" aria-label="Play along settings">
+          <label class="field inline"><span class="label">Layer</span><select id="followLayer"></select></label>
+          <label class="names-toggle"><input type="checkbox" id="followMelodyOnly" /> Melody only</label>
+          <button class="tool wide" type="button" id="followRestart">↺ Start over</button>
+          <span class="follow-status" id="followStatus" aria-live="polite"></span>
+        </div>
+        <p class="hint play-window" id="playWindow"></p>
+        <!-- Eight bars of the score at a time, read-only: the next note to play is marked, and the bars move on as you play. -->
+        <div class="staves page play-page" id="playStaves"></div>
+        <div class="follow-next" id="followNext" role="list" aria-label="Coming up: keys to press, chords stacked like on the staff, held keys stretched across the steps they’re held through"></div>
+        <p class="note">Play the marked note (or every note of a marked chord at once) on the keyboard below<span class="computer-keys-only"> or with the computer keys shown</span>, and the next one is marked. Rests and rhythm are skipped, so take your time. Nothing you play here is written into the score; edit it on the Sheet music tab.</p>
+      </div>
+    </section>
+
+    <section class="keys-wrap" aria-label="Keyboard">
+      <div class="keys-bar">
+        <div class="oct">
+          <button id="octDown" aria-label="Octave down">−</button>
+          <span class="readout" id="octReadout">C4–C6</span>
+          <button id="octUp" aria-label="Octave up">+</button>
+          <button class="chords-toggle" type="button" id="chordsToggle" aria-expanded="false" aria-controls="chordSheet" title="Show chords and simple songs, and which keys play them"><span class="chords-icon" aria-hidden="true">♫</span>Chords &amp; songs</button>
+        </div>
+        <button class="keys-fold" type="button" id="keysFold" aria-expanded="true" aria-controls="keyboard">▾ Hide keys</button>
+        <div class="hint"><kbd>Z</kbd>–<kbd>M</kbd> lower octave · <kbd>Q</kbd>–<kbd>P</kbd> upper keys · <kbd>−</kbd>/<kbd>=</kbd> shift octave · <kbd>Space</kbd> loop · spin or drag knobs to turn them, double-click to reset</div>
+        <div class="hint credit">Recordings: piano from <a href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano</a> by Alexander Holm; other instruments from <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a> by Nicholas Brosowsky; both <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></div>
+      </div>
+      <div class="chord-sheet" id="chordSheet" role="region" aria-label="Chords and songs" hidden>
+        <div class="seg ref-mode" role="group" aria-label="Show">
+          <button type="button" data-mode="chords" aria-pressed="true">Chords</button>
+          <button type="button" data-mode="songs" aria-pressed="false">Songs</button>
+        </div>
+        <div class="ref-view" id="chordView">
+          <div class="chord-row"><span class="label">Major</span><div class="chord-chips" id="chordMajor" role="group" aria-label="Major chords"></div></div>
+          <div class="chord-row"><span class="label">Minor</span><div class="chord-chips" id="chordMinor" role="group" aria-label="Minor chords"></div></div>
+          <p class="chord-detail" id="chordDetail" aria-live="polite">Pick a chord to light up its keys below.</p>
+        </div>
+        <div class="ref-view" id="songView" hidden>
+          <div class="chord-row"><span class="label">Song</span><div class="chord-chips song-chips" id="songChips" role="group" aria-label="Songs"></div></div>
+          <div class="song-head">
+            <p class="chord-detail" id="songStatus" aria-live="polite"></p>
+            <button class="chip" type="button" id="songRestart" hidden>↺ Start over</button>
+          </div>
+          <div class="song-tune" id="songTune"></div>
+        </div>
+      </div>
+      <div id="keyboard"></div>
+    </section>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
